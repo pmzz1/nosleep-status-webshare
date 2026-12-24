@@ -1,0 +1,410 @@
+/* Webshare Proxy Quota Card v1.2.0 — NOSLEEP Design System (light & dark) */
+.ws-quota-section {
+  margin-top: 1.75rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--ds-font-body, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+}
+
+.ws-quota-heading {
+  font-family: var(--ds-font-display, "Archivo Black", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ds-ink, #111115);
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dark .ws-quota-heading,
+body.dark .ws-quota-heading,
+:root[data-theme="dark"] .ws-quota-heading {
+  color: #FAF8F2;
+}
+
+.ws-quota-card {
+  background: var(--ds-surface, #FFFFFF);
+  color: var(--ds-ink, #111115);
+  border: var(--ds-bw-card, 3px) solid var(--ds-line, #111115);
+  border-radius: var(--ds-r-card, 12px);
+  box-shadow: var(--ds-shadow-card, 5px 5px 0 #111115);
+  padding: 20px 24px;
+  transition: background-color 160ms var(--ds-ease, ease), border-color 160ms var(--ds-ease, ease);
+}
+
+.dark .ws-quota-card,
+body.dark .ws-quota-card,
+:root[data-theme="dark"] .ws-quota-card {
+  background: #1D1D25;
+  color: #FAF8F2;
+  border-color: #FAF8F2;
+  box-shadow: 5px 5px 0 #FF4D9D;
+}
+
+.ws-quota-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 16px;
+}
+
+.ws-quota-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ws-quota-name {
+  font-family: var(--ds-font-body, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ds-ink, #111115);
+}
+
+.dark .ws-quota-name,
+body.dark .ws-quota-name,
+:root[data-theme="dark"] .ws-quota-name {
+  color: #FAF8F2;
+}
+
+.ws-quota-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 4px 12px;
+  border-radius: var(--ds-r-chip, 999px);
+  border: 2px solid #111115;
+  background: var(--ds-ok, #139A43);
+  color: #FFFFFF;
+}
+
+.ws-quota-badge.is-stale {
+  background: var(--ds-yellow, #FFD000);
+  color: #111115;
+}
+
+.ws-quota-badge.is-error {
+  background: var(--ds-red, #FF2E3B);
+  color: #FFFFFF;
+}
+
+.ws-quota-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ws-quota-refresh-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--ds-pink, #FF4D9D);
+  color: #111115;
+  border: var(--ds-bw-ctl, 2.5px) solid var(--ds-line, #111115);
+  border-radius: var(--ds-r-ctl, 8px);
+  box-shadow: var(--ds-shadow-ctl, 3px 3px 0 #111115);
+  font-family: var(--ds-font-body, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--ds-ease, ease), box-shadow 140ms var(--ds-ease, ease);
+}
+
+.dark .ws-quota-refresh-btn,
+body.dark .ws-quota-refresh-btn,
+:root[data-theme="dark"] .ws-quota-refresh-btn {
+  border-color: #FAF8F2;
+  box-shadow: 3px 3px 0 #FAF8F2;
+}
+
+.ws-quota-refresh-btn:hover:not(:disabled) {
+  transform: var(--ds-lift, translate(-2px, -2px));
+}
+
+.ws-quota-refresh-btn:active:not(:disabled) {
+  transform: var(--ds-press, translate(2px, 2px));
+  box-shadow: none;
+}
+
+.ws-quota-refresh-btn:focus-visible {
+  outline: 3px solid var(--ds-yellow, #FFD000);
+  outline-offset: 2px;
+}
+
+.ws-quota-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ws-quota-usage-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-quota-usage-main {
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: clamp(28px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-ink, #111115);
+}
+
+.dark .ws-quota-usage-main,
+body.dark .ws-quota-usage-main,
+:root[data-theme="dark"] .ws-quota-usage-main {
+  color: #FAF8F2;
+}
+
+.ws-quota-usage-total {
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ds-muted, #4A4A55);
+  margin-left: 8px;
+}
+
+.dark .ws-quota-usage-total,
+body.dark .ws-quota-usage-total,
+:root[data-theme="dark"] .ws-quota-usage-total {
+  color: #C2C0CC;
+}
+
+.ws-quota-pct {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 6px;
+  border: 2px solid #111115;
+  background: var(--ds-cyan, #00D2FF);
+  color: #111115;
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ws-quota-pct.is-warn {
+  background: var(--ds-yellow, #FFD000);
+  color: #111115;
+}
+
+.ws-quota-pct.is-danger {
+  background: var(--ds-red, #FF2E3B);
+  color: #FFFFFF;
+}
+
+.ws-quota-bar-track {
+  width: 100%;
+  height: 16px;
+  border: 2px solid var(--ds-line, #111115);
+  border-radius: var(--ds-r-chip, 999px);
+  background: var(--ds-surface-alt, #F7F4EC);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.dark .ws-quota-bar-track,
+body.dark .ws-quota-bar-track,
+:root[data-theme="dark"] .ws-quota-bar-track {
+  border-color: #FAF8F2;
+  background: #252530;
+}
+
+.ws-quota-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ds-cyan, #00D2FF);
+  transition: width 240ms var(--ds-ease, ease), background-color 180ms ease;
+}
+
+.ws-quota-bar-fill.is-warn {
+  background: var(--ds-yellow, #FFD000);
+}
+
+.ws-quota-bar-fill.is-danger {
+  background: var(--ds-red, #FF2E3B);
+}
+
+.ws-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ws-quota-stat {
+  min-width: 0;
+  background: var(--ds-surface-alt, #F7F4EC);
+  border: var(--ds-bw-ctl, 2.5px) solid var(--ds-line, #111115);
+  border-radius: var(--ds-r-ctl, 8px);
+  padding: 12px 14px;
+}
+
+.dark .ws-quota-stat,
+body.dark .ws-quota-stat,
+:root[data-theme="dark"] .ws-quota-stat {
+  background: #252530;
+  border-color: #FAF8F2;
+}
+
+.ws-quota-stat-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ds-muted, #4A4A55);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.dark .ws-quota-stat-label,
+body.dark .ws-quota-stat-label,
+:root[data-theme="dark"] .ws-quota-stat-label {
+  color: #C2C0CC;
+}
+
+.ws-quota-stat-value {
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ds-ink, #111115);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.dark .ws-quota-stat-value,
+body.dark .ws-quota-stat-value,
+:root[data-theme="dark"] .ws-quota-stat-value {
+  color: #FAF8F2;
+}
+
+.ws-quota-stat-value.is-warn {
+  color: #B45309;
+}
+
+.dark .ws-quota-stat-value.is-warn,
+body.dark .ws-quota-stat-value.is-warn,
+:root[data-theme="dark"] .ws-quota-stat-value.is-warn {
+  color: var(--ds-yellow, #FFD000);
+}
+
+.ws-quota-stat-sub {
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ds-muted, #4A4A55);
+  margin-top: 4px;
+}
+
+.dark .ws-quota-stat-sub,
+body.dark .ws-quota-stat-sub,
+:root[data-theme="dark"] .ws-quota-stat-sub {
+  color: #C2C0CC;
+}
+
+.ws-quota-footer {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-family: var(--ds-font-mono, "Cascadia Mono", "Consolas", "SFMono-Regular", "Menlo", "PingFang SC", "Microsoft YaHei UI", ui-monospace, monospace);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ds-muted, #4A4A55);
+}
+
+.dark .ws-quota-footer,
+body.dark .ws-quota-footer,
+:root[data-theme="dark"] .ws-quota-footer {
+  color: #C2C0CC;
+}
+
+.ws-quota-empty {
+  padding: 10px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ds-muted, #4A4A55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dark .ws-quota-empty,
+body.dark .ws-quota-empty,
+:root[data-theme="dark"] .ws-quota-empty {
+  color: #C2C0CC;
+}
+
+@media (max-width: 768px) {
+  .ws-quota-heading {
+    font-size: 22px;
+  }
+
+  .ws-quota-name {
+    font-size: 19px;
+  }
+
+  .ws-quota-badge {
+    font-size: 16px;
+  }
+
+  .ws-quota-usage-total {
+    font-size: 18px;
+  }
+
+  .ws-quota-pct {
+    font-size: 17px;
+  }
+
+  .ws-quota-card {
+    padding: 16px;
+  }
+
+  .ws-quota-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ws-quota-stat {
+    padding: 10px 12px;
+  }
+
+  .ws-quota-stat-label {
+    font-size: 16px;
+  }
+
+  .ws-quota-stat-value {
+    font-size: 19px;
+  }
+
+  .ws-quota-stat-sub,
+  .ws-quota-footer {
+    font-size: 15px;
+  }
+
+  .ws-quota-refresh-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 17px;
+  }
+}
